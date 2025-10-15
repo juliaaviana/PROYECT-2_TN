@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de la Madre, Rosa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        .container {
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 400px;
+            height: 550px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(145deg, #fff5f8, #ffe8f0);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flores {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .flor {
+            position: absolute;
+            animation: girar 4s linear infinite;
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .flor1 {
+            top: 20px;
+            left: 20px;
+            animation-duration: 5s;
+        }
+
+        .flor2 {
+            top: 30px;
+            right: 30px;
+            animation-duration: 6s;
+            animation-direction: reverse;
+        }
+
+        .flor3 {
+            bottom: 40px;
+            left: 30px;
+            animation-duration: 7s;
+        }
+
+        .flor4 {
+            bottom: 30px;
+            right: 20px;
+            animation-duration: 5.5s;
+            animation-direction: reverse;
+        }
+
+        .petalo {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ff9a9e, #fad0c4);
+            border-radius: 50% 50% 0 50%;
+            position: absolute;
+        }
+
+        .petalo:nth-child(1) { transform: rotate(0deg) translateX(15px); }
+        .petalo:nth-child(2) { transform: rotate(72deg) translateX(15px); }
+        .petalo:nth-child(3) { transform: rotate(144deg) translateX(15px); }
+        .petalo:nth-child(4) { transform: rotate(216deg) translateX(15px); }
+        .petalo:nth-child(5) { transform: rotate(288deg) translateX(15px); }
+
+        .centro {
+            width: 15px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .header {
+            text-align: center;
+            z-index: 1;
+            animation: aparecer 1s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .titulo {
+            font-size: 2.5em;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.3);
+            animation: pulso 2s ease-in-out infinite;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nombre {
+            font-size: 3em;
+            color: #d946a6;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(217, 70, 166, 0.3);
+            animation: brillar 3s ease-in-out infinite;
+        }
+
+        @keyframes brillar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .mensaje {
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            animation: aparecer 1.5s ease-out;
+        }
+
+        .frase {
+            font-size: 1.3em;
+            color: #8b5a8f;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .dedicatoria {
+            font-size: 1.1em;
+            color: #a0616a;
+            margin-top: 20px;
+        }
+
+        .corazones {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .corazon {
+            position: absolute;
+            font-size: 20px;
+            animation: caer 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caer {
+            0% { 
+                top: -10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        .corazon:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .corazon:nth-child(2) { left: 25%; animation-delay: 1s; }
+        .corazon:nth-child(3) { left: 40%; animation-delay: 2s; }
+        .corazon:nth-child(4) { left: 55%; animation-delay: 1.5s; }
+        .corazon:nth-child(5) { left: 70%; animation-delay: 0.5s; }
+        .corazon:nth-child(6) { left: 85%; animation-delay: 2.5s; }
+    </style>
+</head>
+<body>
+    <div class="corazones">
+        <div class="corazon">💕</div>
+        <div class="corazon">💝</div>
+        <div class="corazon">💖</div>
+        <div class="corazon">💗</div>
+        <div class="corazon">💓</div>
+        <div class="corazon">💕</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-inner">
+                <div class="flores">
+                    <div class="flor flor1">
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="centro"></div>
+                    </div>
+                    <div class="flor flor2">
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="centro"></div>
+                    </div>
+                    <div class="flor flor3">
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="centro"></div>
+                    </div>
+                    <div class="flor flor4">
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="petalo"></div>
+                        <div class="centro"></div>
+                    </div>
+                </div>
+
+                <div class="header">
+                    <div class="titulo">¡Feliz Día de la Madre!</div>
+                    <div class="nombre">Rosa</div>
+                </div>
+
+                <div class="mensaje">
+                    <p class="frase">
+                        "Eres el jardín donde florecen todos mis sueños, 
+                        la luz que ilumina cada día de mi vida. 
+                        Tu amor es el regalo más hermoso que tengo."
+                    </p>
+                    <p class="dedicatoria">
+                        Con todo mi amor y gratitud 💐
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
